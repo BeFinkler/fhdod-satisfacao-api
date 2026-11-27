@@ -30,10 +30,10 @@ const CORES = { texto: '#12303F', titulo: '#0A6C6C', cabecalho: '#DCEBEB', nota:
 
 // A Roboto que vem com o pdfmake: tem todos os acentos e fica dentro do arquivo, então o PDF sai igual em qualquer
 // leitor. O pdfmake só lê arquivos da pasta dela, e nada da internet.
-const PASTA_DA_ROBOTO = join(
-  dirname(createRequire(import.meta.url).resolve('pdfmake/fonts/Roboto.js')),
-  'Roboto',
-)
+// Na Vercel, o pdfmake vai dentro do bundle e o build copia a Roboto para dist-vercel/Roboto, ao lado dele.
+const PASTA_DA_ROBOTO = process.env.VERCEL
+  ? join(import.meta.dirname, 'Roboto')
+  : join(dirname(createRequire(import.meta.url).resolve('pdfmake/fonts/Roboto.js')), 'Roboto')
 pdfmake.addFonts({
   Roboto: {
     normal: join(PASTA_DA_ROBOTO, 'Roboto-Regular.ttf'),
