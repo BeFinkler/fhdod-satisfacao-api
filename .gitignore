@@ -155,3 +155,4 @@ yarn.lock
 
 # Cliente do Prisma, gerado no `pnpm install` (prisma generate)
 src/generated/
+dist-vercel
